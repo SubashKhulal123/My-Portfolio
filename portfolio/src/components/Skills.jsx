@@ -1,6 +1,4 @@
 
-
-
 import {
   Code,
   Server,
@@ -85,27 +83,30 @@ export default function Skills() {
   ];
 
   return (
-    <section id="skills" className="py-16 md:py-24 bg-gray-50">
+    <section id="skills" className="py-12 md:py-16 lg:py-20 bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-10 md:mb-12 text-center">My Skills</h2>
-        <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
+        <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-gray-900 mb-8 md:mb-10 lg:mb-12 text-center">
+          My Skills
+        </h2>
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 md:gap-4 lg:gap-6">
           {skills.map((skill, index) => {
             const Icon = skill.icon;
             return (
-              <li key={index}>
-                <a
-                  href={skill.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center justify-center bg-white p-4 rounded-xl shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-1 border border-gray-200 text-indigo-600 hover:text-indigo-800 font-medium"
-                >
-                  <Icon className="w-5 h-5 mr-2" />
+              <a
+                key={index}
+                href={skill.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex flex-col items-center justify-center bg-white p-4 rounded-xl shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-1 border border-gray-200 text-center"
+              >
+                <Icon className="w-6 h-6 md:w-7 md:h-7 lg:w-8 lg:h-8 mb-2 text-indigo-600" />
+                <span className="text-xs md:text-sm font-medium text-gray-700">
                   {skill.name}
-                </a>
-              </li>
+                </span>
+              </a>
             );
           })}
-        </ul>
+        </div>
       </div>
     </section>
   );

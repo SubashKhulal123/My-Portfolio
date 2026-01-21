@@ -1,32 +1,66 @@
-import { Home, User, Code, Briefcase, Mail } from 'lucide-react';
+
+import { Home, User, Code, Briefcase, Mail, Menu, X } from 'lucide-react';
+import { useState } from 'react';
 
 export default function Header() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+
   return (
-    <header className="bg-white shadow-md fixed w-full z-10">
+    <header className="bg-white shadow-md fixed w-full z-50">
       <nav className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
         <div className="text-xl font-bold text-gray-900 cursor-pointer">Subash Khulal</div>
-        <ul className="flex space-x-6">
-          <li className="flex items-center">
-            <Home className="w-5 h-5 mr-1 text-gray-600 cursor-pointer" />
-            <a href="#hero" className="text-gray-600 hover:text-gray-900">Home</a>
-          </li>
-          <li className="flex items-center">
-            <User className="w-5 h-5 mr-1 text-gray-600 cursor-pointer" />
-            <a href="#about" className="text-gray-600 hover:text-gray-900">About</a>
-          </li>
-          <li className="flex items-center">
-            <Code className="w-5 h-5 mr-1 text-gray-600 cursor-pointer" />
-            <a href="#skills" className="text-gray-600 hover:text-gray-900">Skills</a>
-          </li>
-          <li className="flex items-center">
-            <Briefcase className="w-5 h-5 mr-1 text-gray-600 cursor-pointer" />
-            <a href="#projects" className="text-gray-600 hover:text-gray-900">Projects</a>
-          </li>
-          <li className="flex items-center">
-            <Mail className="w-5 h-5 mr-1 text-gray-600 cursor-pointer" />
-            <a href="#contact" className="text-gray-600 hover:text-gray-900">Contact</a>
-          </li>
+        
+        {/* Desktop Menu */}
+        <ul className="hidden md:flex space-x-6">
+          {[
+            { icon: Home, text: 'Home', href: '#hero' },
+            { icon: User, text: 'About', href: '#about' },
+            { icon: Code, text: 'Skills', href: '#skills' },
+            { icon: Briefcase, text: 'Projects', href: '#projects' },
+            { icon: Mail, text: 'Contact', href: '#contact' },
+          ].map((item, index) => (
+            <li key={index} className="flex items-center">
+              <item.icon className="w-5 h-5 mr-1 text-gray-600" />
+              <a href={item.href} className="text-gray-600 hover:text-gray-900 text-sm lg:text-base">
+                {item.text}
+              </a>
+            </li>
+          ))}
         </ul>
+
+        {/* Mobile Menu Button */}
+        <button
+          className="md:hidden text-gray-600"
+          onClick={() => setIsMenuOpen(!isMenuOpen)}
+        >
+          {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+        </button>
+
+        {/* Mobile Menu */}
+        {isMenuOpen && (
+          <div className="absolute top-16 left-0 right-0 bg-white shadow-lg md:hidden">
+            <ul className="flex flex-col space-y-4 p-6">
+              {[
+                { icon: Home, text: 'Home', href: '#hero' },
+                { icon: User, text: 'About', href: '#about' },
+                { icon: Code, text: 'Skills', href: '#skills' },
+                { icon: Briefcase, text: 'Projects', href: '#projects' },
+                { icon: Mail, text: 'Contact', href: '#contact' },
+              ].map((item, index) => (
+                <li key={index} className="flex items-center">
+                  <item.icon className="w-5 h-5 mr-3 text-gray-600" />
+                  <a 
+                    href={item.href} 
+                    className="text-gray-600 hover:text-gray-900 text-base"
+                    onClick={() => setIsMenuOpen(false)}
+                  >
+                    {item.text}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
       </nav>
     </header>
   );

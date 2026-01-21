@@ -1,3 +1,5 @@
+
+
 import {
   Home,
   User,
@@ -14,135 +16,107 @@ import {
   Layout,
   CreditCard,
 } from 'lucide-react';
+import { useState, useEffect } from 'react';
 
 export default function Footer() {
+  const [showScrollTop, setShowScrollTop] = useState(false);
+
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
+  useEffect(() => {
+    const handleScroll = () => {
+      setShowScrollTop(window.scrollY > 300);
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
   return (
-    <footer className="bg-gradient-to-b from-gray-800 to-gray-900 text-white py-8">
+    <footer className="bg-gradient-to-b from-gray-800 to-gray-900 text-white pt-8 pb-6">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
           {/* Column 1: About */}
           <div>
-            <h3 className="text-lg font-semibold text-gray-100 mb-3 flex items-center">
-              <User className="w-5 h-5 mr-2 text-indigo-400" />
+            <h3 className="text-base md:text-lg font-semibold text-gray-100 mb-3 flex items-center">
+              <User className="w-4 h-4 md:w-5 md:h-5 mr-2 text-indigo-400" />
               About Me
             </h3>
-            <p className="text-sm text-gray-300 leading-relaxed">
+            <p className="text-xs md:text-sm text-gray-300 leading-relaxed">
               Subash Khulal, a Node.js backend developer crafting scalable APIs with Express.js, MongoDB, and payment integrations.
             </p>
           </div>
+          
           {/* Column 2: Quick Links */}
           <div>
-            <h3 className="text-lg font-semibold text-gray-100 mb-3 flex items-center">
-              <Briefcase className="w-5 h-5 mr-2 text-indigo-400" />
+            <h3 className="text-base md:text-lg font-semibold text-gray-100 mb-3 flex items-center">
+              <Briefcase className="w-4 h-4 md:w-5 md:h-5 mr-2 text-indigo-400" />
               Quick Links
             </h3>
-            <ul className="space-y-2 text-sm text-gray-300">
-              <li className="flex items-center">
-                <Home className="w-5 h-5 mr-2 text-indigo-400" />
-                <a href="#hero" className="hover:text-indigo-400 transition-colors duration-200">
-                  Home
-                </a>
-              </li>
-              <li className="flex items-center">
-                <User className="w-5 h-5 mr-2 text-indigo-400" />
-                <a href="#about" className="hover:text-indigo-400 transition-colors duration-200">
-                  About
-                </a>
-              </li>
-              <li className="flex items-center">
-                <Code className="w-5 h-5 mr-2 text-indigo-400" />
-                <a href="#skills" className="hover:text-indigo-400 transition-colors duration-200">
-                  Skills
-                </a>
-              </li>
-              <li className="flex items-center">
-                <Briefcase className="w-5 h-5 mr-2 text-indigo-400" />
-                <a href="#projects" className="hover:text-indigo-400 transition-colors duration-200">
-                  Projects
-                </a>
-              </li>
-              <li className="flex items-center">
-                <Mail className="w-5 h-5 mr-2 text-indigo-400" />
-                <a href="#contact" className="hover:text-indigo-400 transition-colors duration-200">
-                  Contact
-                </a>
-              </li>
+            <ul className="space-y-2 text-xs md:text-sm text-gray-300">
+              {[
+                { icon: Home, text: 'Home', href: '#hero' },
+                { icon: User, text: 'About', href: '#about' },
+                { icon: Code, text: 'Skills', href: '#skills' },
+                { icon: Briefcase, text: 'Projects', href: '#projects' },
+                { icon: Mail, text: 'Contact', href: '#contact' },
+              ].map((item, idx) => (
+                <li key={idx} className="flex items-center">
+                  <item.icon className="w-4 h-4 md:w-5 md:h-5 mr-2 text-indigo-400" />
+                  <a href={item.href} className="hover:text-indigo-400 transition-colors duration-200">
+                    {item.text}
+                  </a>
+                </li>
+              ))}
             </ul>
           </div>
+          
           {/* Column 3: Tech Stack */}
           <div>
-            <h3 className="text-lg font-semibold text-gray-100 mb-3 flex items-center">
-              <Code className="w-5 h-5 mr-2 text-indigo-400" />
+            <h3 className="text-base md:text-lg font-semibold text-gray-100 mb-3 flex items-center">
+              <Code className="w-4 h-4 md:w-5 md:h-5 mr-2 text-indigo-400" />
               Tech Stack
             </h3>
-            <ul className="space-y-2 text-sm text-gray-300">
+            <ul className="space-y-2 text-xs md:text-sm text-gray-300">
               <li className="flex items-center">
-                <Server className="w-5 h-5 mr-2 text-indigo-400" />
-                <a
-                  href="https://nodejs.org"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-indigo-400 transition-colors duration-200"
-                >
-                  Node.js & Express.js
-                </a>
+                <Server className="w-4 h-4 md:w-5 md:h-5 mr-2 text-indigo-400" />
+                Node.js & Express.js
               </li>
               <li className="flex items-center">
-                <Database className="w-5 h-5 mr-2 text-indigo-400" />
-                <a
-                  href="https://www.mongodb.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-indigo-400 transition-colors duration-200"
-                >
-                  MongoDB
-                </a>
+                <Database className="w-4 h-4 md:w-5 md:h-5 mr-2 text-indigo-400" />
+                MongoDB
               </li>
               <li className="flex items-center">
-                <Layout className="w-5 h-5 mr-2 text-indigo-400" />
-                <a
-                  href="https://react.dev"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-indigo-400 transition-colors duration-200"
-                >
-                  React & Tailwind CSS
-                </a>
+                <Layout className="w-4 h-4 md:w-5 md:h-5 mr-2 text-indigo-400" />
+                React & Tailwind CSS
               </li>
               <li className="flex items-center">
-                <CreditCard className="w-5 h-5 mr-2 text-indigo-400" />
-                <a
-                  href="https://khalti.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-indigo-400 transition-colors duration-200"
-                >
-                  Khalti, eSewa, Stripe
-                </a>
+                <CreditCard className="w-4 h-4 md:w-5 md:h-5 mr-2 text-indigo-400" />
+                Khalti, eSewa, Stripe
               </li>
             </ul>
           </div>
         </div>
-        {/* Social Media, Resources, and Copyright */}
+        
+        {/* Social Media and Copyright */}
         <div className="border-t border-gray-700 pt-4 flex flex-col items-center">
           <div
-            className="text-lg font-bold text-gray-100 mb-3 cursor-pointer hover:text-indigo-400 transition-colors duration-200"
+            className="text-base md:text-lg font-bold text-gray-100 mb-3 cursor-pointer hover:text-indigo-400 transition-colors duration-200"
             onClick={scrollToTop}
           >
             Subash Khulal
           </div>
-          <div className="flex space-x-6 mb-3">
+          
+          <div className="flex space-x-4 md:space-x-6 mb-3">
             <a
-              href="https://github.com/"
+              href="https://github.com/SubashKhulal123"
               target="_blank"
               rel="noopener noreferrer"
               className="text-gray-300 hover:text-indigo-400 transition-all duration-200 hover:scale-110"
             >
-              <Github className="w-6 h-6" />
+              <Github className="w-5 h-5 md:w-6 md:h-6" />
             </a>
             <a
               href="https://linkedin.com/in/subash-khulal"
@@ -150,7 +124,7 @@ export default function Footer() {
               rel="noopener noreferrer"
               className="text-gray-300 hover:text-indigo-400 transition-all duration-200 hover:scale-110"
             >
-              <Linkedin className="w-6 h-6" />
+              <Linkedin className="w-5 h-5 md:w-6 md:h-6" />
             </a>
             <a
               href="https://twitter.com/subashkhulal"
@@ -158,29 +132,25 @@ export default function Footer() {
               rel="noopener noreferrer"
               className="text-gray-300 hover:text-indigo-400 transition-all duration-200 hover:scale-110"
             >
-              <Twitter className="w-6 h-6" />
+              <Twitter className="w-5 h-5 md:w-6 md:h-6" />
             </a>
           </div>
-          <div className="flex space-x-6 mb-3 text-sm text-gray-300">
-            <a
-              href="https://github.com/subashkhulal/portfolio"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex items-center hover:text-indigo-400 transition-colors duration-200"
-            >
-              <GitBranch className="w-5 h-5 mr-2" />
-              Portfolio Repository
-            </a>
-          </div>
-          <p className="text-sm text-gray-400">&copy; 2025 Subash Khulal. All rights reserved.</p>
+          
+          <p className="text-xs md:text-sm text-gray-400 text-center">
+            &copy; {new Date().getFullYear()} Subash Khulal. All rights reserved.
+          </p>
         </div>
+        
         {/* Back to Top Button */}
-        <button
-          onClick={scrollToTop}
-          className="fixed bottom-4 right-4 bg-indigo-600 text-white p-2 rounded-full shadow-lg hover:bg-indigo-700 transition-all duration-200 hover:scale-105"
-        >
-          <ArrowUp className="w-5 h-5" />
-        </button>
+        {showScrollTop && (
+          <button
+            onClick={scrollToTop}
+            className="fixed bottom-4 right-4 bg-indigo-600 text-white p-2 md:p-3 rounded-full shadow-lg hover:bg-indigo-700 transition-all duration-200 hover:scale-105 z-50"
+            aria-label="Scroll to top"
+          >
+            <ArrowUp className="w-4 h-4 md:w-5 md:h-5" />
+          </button>
+        )}
       </div>
     </footer>
   );

@@ -28,9 +28,10 @@ import elearning3 from '../assets/projects/e-learning3.png';
 import elearning4 from '../assets/projects/e-learning4.png';
 import elearning5 from '../assets/projects/e-learning5.png';
 
+
 export default function ProjectDetail() {
   const { id } = useParams();
-
+  
   const projects = [
     {
       id: 'art-gallery',
@@ -129,14 +130,14 @@ export default function ProjectDetail() {
 
   if (!project) {
     return (
-      <section className="py-20 md:py-32 bg-gradient-to-b from-gray-50 to-gray-100 min-h-screen">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-10 text-center">Project Not Found</h2>
+      <section className="py-16 md:py-20 lg:py-24 bg-gradient-to-b from-gray-50 to-gray-100 min-h-screen">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-6">Project Not Found</h2>
           <Link
             to="/"
-            className="inline-flex items-center bg-indigo-600 text-white px-6 py-3 rounded-full font-medium hover:bg-indigo-700 transition-colors duration-200"
+            className="inline-flex items-center bg-indigo-600 text-white px-5 py-2.5 md:px-6 md:py-3 rounded-full font-medium hover:bg-indigo-700 transition-colors duration-200 text-sm md:text-base"
           >
-            <ArrowLeft className="w-5 h-5 mr-2" />
+            <ArrowLeft className="w-4 h-4 md:w-5 md:h-5 mr-2" />
             Back to Home
           </Link>
         </div>
@@ -147,101 +148,98 @@ export default function ProjectDetail() {
   const Icon = project.icon;
 
   return (
-    <section className="py-20 md:py-32 bg-gradient-to-b from-gray-50 to-gray-100 min-h-screen">
+    <section className="py-12 md:py-16 lg:py-20 bg-gradient-to-b from-gray-50 to-gray-100 min-h-screen">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <Link
           to="/"
-          className="inline-flex items-center bg-indigo-600 text-white px-6 py-3 rounded-full font-medium hover:bg-indigo-700 transition-colors duration-200 mb-8"
+          className="inline-flex items-center bg-indigo-600 text-white px-4 py-2 md:px-5 md:py-2.5 lg:px-6 lg:py-3 rounded-full font-medium hover:bg-indigo-700 transition-colors duration-200 text-sm md:text-base mb-6"
         >
-          <ArrowLeft className="w-5 h-5 mr-2" />
+          <ArrowLeft className="w-4 h-4 md:w-5 md:h-5 mr-2" />
           Back to Projects
         </Link>
-        <div className="flex items-center mb-8">
-          <Icon className="w-10 h-10 mr-4 text-indigo-600" />
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900">{project.title}</h1>
+        
+        <div className="flex items-center mb-6 md:mb-8">
+          <Icon className="w-8 h-8 md:w-10 md:h-10 mr-3 md:mr-4 text-indigo-600" />
+          <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold text-gray-900">{project.title}</h1>
         </div>
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 md:gap-12">
-          <div className="lg:col-span-2 space-y-6">
+        
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 md:gap-8">
+          <div className="lg:col-span-2 space-y-4 md:space-y-6">
             <div className="relative">
               <img
                 src={project.images[0]}
                 alt={`${project.title} main`}
-                className="w-full h-[28rem] object-cover rounded-2xl shadow-lg border border-gray-200"
+                className="w-full h-64 md:h-80 lg:h-96 object-cover rounded-xl md:rounded-2xl shadow-lg border border-gray-200"
               />
-              <div className="absolute top-0 left-0 w-full h-full rounded-2xl bg-gradient-to-t from-black/20 to-transparent"></div>
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-2 md:gap-3">
               {project.images.slice(1).map((img, idx) => (
                 <img
                   key={idx}
                   src={img}
                   alt={`${project.title} screenshot ${idx + 1}`}
-                  className="w-full h-36 object-cover rounded-lg border border-gray-200 hover:scale-105 transition-transform duration-300"
+                  className="w-full h-24 md:h-32 object-cover rounded-lg border border-gray-200"
                 />
               ))}
             </div>
-            <div className="bg-white p-6 rounded-2xl shadow-md border border-gray-200">
-              <h2 className="text-xl md:text-2xl font-semibold text-gray-900 mb-4">Description</h2>
+            
+            <div className="bg-white p-4 md:p-6 rounded-xl md:rounded-2xl shadow-md border border-gray-200">
+              <h2 className="text-lg md:text-xl lg:text-2xl font-semibold text-gray-900 mb-3 md:mb-4">Description</h2>
               <p className="text-gray-700 text-sm md:text-base leading-relaxed">{project.description}</p>
             </div>
-            <div className="bg-white p-6 rounded-2xl shadow-md border border-gray-200">
-              <h2 className="text-xl md:text-2xl font-semibold text-gray-900 mb-4">Key Features</h2>
-              <ul className="list-disc pl-6 text-gray-700 text-sm md:text-base leading-relaxed space-y-2">
+            
+            <div className="bg-white p-4 md:p-6 rounded-xl md:rounded-2xl shadow-md border border-gray-200">
+              <h2 className="text-lg md:text-xl lg:text-2xl font-semibold text-gray-900 mb-3 md:mb-4">Key Features</h2>
+              <ul className="list-disc pl-5 md:pl-6 text-gray-700 text-sm md:text-base space-y-2">
                 {project.features.map((feature, idx) => (
                   <li key={idx}>{feature}</li>
                 ))}
               </ul>
             </div>
-            <div className="bg-white p-6 rounded-2xl shadow-md border border-gray-200">
-              <h2 className="text-xl md:text-2xl font-semibold text-gray-900 mb-4">Technologies Used</h2>
-              <div className="flex flex-wrap gap-3">
+            
+            <div className="bg-white p-4 md:p-6 rounded-xl md:rounded-2xl shadow-md border border-gray-200">
+              <h2 className="text-lg md:text-xl lg:text-2xl font-semibold text-gray-900 mb-3 md:mb-4">Technologies</h2>
+              <div className="flex flex-wrap gap-2 md:gap-3">
                 {project.tech.map((tech, idx) => (
                   <span
                     key={idx}
-                    className="inline-block bg-indigo-100 text-indigo-800 text-xs font-medium px-3 py-1.5 rounded-full"
+                    className="inline-block bg-indigo-50 text-indigo-700 text-xs md:text-sm font-medium px-3 py-1.5 rounded-full"
                   >
                     {tech}
                   </span>
                 ))}
               </div>
             </div>
-            <div className="bg-white p-6 rounded-2xl shadow-md border border-gray-200">
-              <h2 className="text-xl md:text-2xl font-semibold text-gray-900 mb-4">Challenges</h2>
-              <p className="text-gray-700 text-sm md:text-base leading-relaxed">{project.challenges}</p>
-            </div>
-            <div className="bg-white p-6 rounded-2xl shadow-md border border-gray-200">
-              <h2 className="text-xl md:text-2xl font-semibold text-gray-900 mb-4">Outcomes</h2>
-              <p className="text-gray-700 text-sm md:text-base leading-relaxed">{project.outcomes}</p>
-            </div>
+            
             <a
               href={project.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center text-indigo-600 hover:text-indigo-800 font-semibold text-base transition-colors duration-200"
+              className="inline-flex items-center text-indigo-600 hover:text-indigo-800 font-semibold text-sm md:text-base transition-colors duration-200"
             >
-              <ExternalLink className="w-6 h-6 mr-2" />
+              <ExternalLink className="w-5 h-5 md:w-6 md:h-6 mr-2" />
               View on GitHub
             </a>
           </div>
+          
           <div className="lg:col-span-1">
-            <div className="bg-white p-8 rounded-2xl shadow-lg border border-gray-200 sticky top-24">
-              <h3 className="text-lg md:text-xl font-semibold text-gray-900 mb-4">Project Overview</h3>
-              <div className="space-y-4">
-                <p className="text-gray-700 text-sm">
-                  <strong>Title:</strong> {project.title}
+            <div className="bg-white p-4 md:p-6 rounded-xl md:rounded-2xl shadow-lg border border-gray-200 sticky top-4 md:top-8">
+              <h3 className="text-base md:text-lg lg:text-xl font-semibold text-gray-900 mb-3 md:mb-4">Project Overview</h3>
+              <div className="space-y-3 md:space-y-4">
+                <p className="text-gray-700 text-sm md:text-base">
+                  <strong>Technologies:</strong><br/>
+                  <span className="text-gray-600">{project.tech.join(', ')}</span>
                 </p>
-                <p className="text-gray-700 text-sm">
-                  <strong>Technologies:</strong> {project.tech.join(', ')}
-                </p>
-                <p className="text-gray-700 text-sm">
-                  <strong>GitHub:</strong>{' '}
+                <p className="text-gray-700 text-sm md:text-base">
+                  <strong>GitHub:</strong><br/>
                   <a
                     href={project.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-indigo-600 hover:text-indigo-800 font-medium transition-colors duration-200"
+                    className="text-indigo-600 hover:text-indigo-800 font-medium transition-colors duration-200 break-all"
                   >
-                    View Repository
+                    {project.link}
                   </a>
                 </p>
               </div>
