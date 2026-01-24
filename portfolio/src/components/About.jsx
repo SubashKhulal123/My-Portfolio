@@ -11,7 +11,7 @@ export default function About() {
         
         <div className="max-w-3xl mx-auto">
           <p className="text-base md:text-lg text-gray-600 mb-6 md:mb-8 leading-relaxed">
-            I'm Subash Khulal, a dedicated Node.js backend developer with a passion for creating efficient, scalable web applications. Currently, I serve as a backend developer at Abacus Digital Agency in Biratnagar, where I focus on building robust server-side solutions. Additionally, I work remotely as a backend developer at Eduvantech in Itahari, handling Node.js-based projects. With a strong foundation in full-stack development, I enjoy integrating payment gateways like Khalti and eSewa, as well as notification systems using Twilio, to deliver seamless user experiences.
+            I'm Subash Khulal, a dedicated Node.js backend developer with a passion for creating efficient, scalable web applications. I serve as a backend developer at Abacus Digital Agency in Biratnagar, where I focus on building robust server-side solutions. Additionally, I worked remotely as a backend developer at Eduvantech in Itahari, handling Node.js-based projects. With a strong foundation in full-stack development, I enjoy integrating payment gateways like Khalti and eSewa, as well as notification systems using Twilio, to deliver seamless user experiences.
           </p>
           
           <div className="space-y-6 md:space-y-8">
@@ -22,10 +22,10 @@ export default function About() {
               </h3>
               <ul className="space-y-3 md:space-y-4 pl-4 md:pl-6">
                 <li className="text-base md:text-lg text-gray-600 list-disc">
-                  <span className="font-medium">Backend Developer at Abacus Digital Agency, Kalopul, Kathmandu (Current)</span> - Developing API endpoints and database integrations for digital projects.
+                  <span className="font-medium">Backend Developer at Abacus Digital Agency, Kalopul, Kathmandu (2024-2025)</span> - Developing API endpoints and database integrations for digital projects.
                 </li>
                 <li className="text-base md:text-lg text-gray-600 list-disc">
-                  <span className="font-medium">Remote Backend Developer at Eduvantech, Itahari (Current)</span> - Building Node.js backends for educational tech solutions.
+                  <span className="font-medium">Remote Backend Developer at Eduvantech, Itahari (2025-2025)</span> - Building Node.js backends for educational tech solutions.
                 </li>
                 <li className="text-base md:text-lg text-gray-600 list-disc">
                   <span className="font-medium">Remote Backend Developer at Ranga Incorporated ptv.ltd, Kathmandu (2023-2024)</span> - Assisted in full-stack development for e-commerce apps.

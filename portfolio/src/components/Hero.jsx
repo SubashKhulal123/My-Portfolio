@@ -1,6 +1,7 @@
 
 import profile from '../assets/profile.jpeg'; 
 
+
 export default function Hero() {
   return (
     <section id="hero" className="bg-gradient-to-r from-blue-500 to-indigo-600 text-white py-16 md:py-20 mt-14 md:mt-16">
