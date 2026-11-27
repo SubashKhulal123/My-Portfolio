@@ -37,7 +37,7 @@ import Dukaan from '../assets/projects/Dukaan.png';
 import Erp from '../assets/projects/erp.png';
 import Estatex from '../assets/projects/estatex.png';
 import KnowledgeOS from '../assets/projects/kos.png';
-import Prosupport from '../assets/projects/pro.png';
+import Prosupport from '../assets/projects/Pro.png';
 import Splitsecond from '../assets/projects/split.png';
 import Teamtaskhub from '../assets/projects/Task.png';
 import Tictactoe from '../assets/projects/Tictactoe.png';
